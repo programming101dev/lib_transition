@@ -1,0 +1,32 @@
+cmake_minimum_required(VERSION 3.14)
+project(p101_transition_tests C CXX)
+enable_testing()
+
+set(CMAKE_C_STANDARD 17)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+option(P101_TEST_COVERAGE "Instrument the code under test for coverage" OFF)
+set(P101_TEST_COVERAGE_FLAGS "")
+if(P101_TEST_COVERAGE)
+    set(P101_TEST_COVERAGE_FLAGS --coverage)
+endif()
+
+add_library(transition_under_test STATIC ../src/transition.c)
+target_include_directories(transition_under_test PUBLIC ../include)
+target_compile_options(transition_under_test PRIVATE ${P101_TEST_COVERAGE_FLAGS})
+
+add_executable(test_transition test_transition.c)
+target_link_libraries(test_transition PRIVATE transition_under_test)
+target_compile_options(test_transition PRIVATE ${P101_TEST_COVERAGE_FLAGS})
+target_link_options(test_transition PRIVATE ${P101_TEST_COVERAGE_FLAGS})
+add_test(NAME test_transition COMMAND test_transition)
+
+add_executable(test_cpp_linkage test_cpp_linkage.cpp)
+target_link_libraries(test_cpp_linkage PRIVATE transition_under_test)
+target_compile_options(test_cpp_linkage PRIVATE ${P101_TEST_COVERAGE_FLAGS})
+target_link_options(test_cpp_linkage PRIVATE ${P101_TEST_COVERAGE_FLAGS})
+add_test(NAME test_cpp_linkage COMMAND test_cpp_linkage)
