@@ -26,4 +26,10 @@ The library does not prove that a state machine is complete, reachable, live,
 or appropriate for an application. It only validates the structural properties
 needed by its lookup mechanism.
 
-Run `./check.sh` for the strict build and `./test.sh` for focused unit tests.
+## Example
+
+[`lib_transition_examples`](https://github.com/programming101dev/lib_transition_examples)
+contains the executable examples for this library, including a caller-owned
+transition table and state/event lookup.
+
+Run `cmake -S . -B build -DP101_BUILD_LEVEL=3 && cmake --build build` for the strict build and `cmake -S . -B build -DP101_BUILD_LEVEL=2 && cmake --build build` for focused unit tests.
